@@ -1,5 +1,4 @@
-[index.html.html](https://github.com/user-attachments/files/36966463/index.html.html)
-# -<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -138,7 +137,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const balls=(a,n=0)=>a.map((x,i)=>`<span class="b${i>=a.length-n?' sp':''}">${esc(x)}</span>`).join('');
 const card=(t,h)=>`<div class="c"><h2>${t}</h2>${h}</div>`;
 const get=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw r.status;return r.json();};
-const fail=(t,link)=>['大樂透','威力彩','今彩539'].includes(t)?`<div class="c k" data-k="${t}"><h2>${t}</h2>暫時讀不到開獎資料。點我看獎金試算</div>`:card(t,`暫時讀不到資料。<a href="${link}" target="_blank" rel="noopener">前往官方網站查看</a>`);
+const fail=(t,link)=>['大樂透','威力彩','今彩539'].includes(t)?`<div class="c k" data-k="${t}"><h2>${t}</h2><small>${PAST[t][0][0]} 備用號碼（不會自動更新）｜點我看獎金試算</small><div>${balls(PAST[t][0][1].split(' '),t==='今彩539'?0:1)}</div><small>讀不到即時資料，最新號碼請看<a href="${link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">台彩官網</a></small></div>`:card(t,`暫時讀不到資料。<a href="${link}" target="_blank" rel="noopener">前往官方網站查看</a>`);
 
 const ZH={};`Hawks老鷹 Celtics塞爾提克 Nets籃網 Hornets黃蜂 Bulls公牛 Cavaliers騎士 Mavericks獨行俠 Nuggets金塊 Pistons活塞 Warriors勇士 Rockets火箭 Pacers溜馬 Clippers快艇 Lakers湖人 Grizzlies灰熊 Heat熱火 Bucks公鹿 Timberwolves灰狼 Pelicans鵜鶘 Knicks尼克 Thunder雷霆 Magic魔術 76ers七六人 Suns太陽 Trail_Blazers拓荒者 Kings國王 Spurs馬刺 Raptors暴龍 Jazz爵士 Wizards巫師
 Cardinals紅雀 Falcons獵鷹 Ravens烏鴉 Bills比爾 Panthers黑豹 Bears熊 Bengals孟加拉虎 Browns布朗 Cowboys牛仔 Broncos野馬 Lions雄獅 Packers包裝工 Texans德州人 Colts小馬 Jaguars美洲虎 Chiefs酋長 Raiders突擊者 Chargers閃電 Rams公羊 Dolphins海豚 Vikings維京人 Patriots愛國者 Saints聖徒 Giants巨人 Jets噴射機 Eagles老鷹 Steelers鋼人 49ers四九人 Seahawks海鷹 Buccaneers海盜 Titans泰坦 Commanders指揮官
@@ -162,7 +161,7 @@ async function tw(name,api,key,sp,max,pick,smax){
   }catch{return fail(name,'https://www.taiwanlottery.com');}
 }
 const S={};
-const SPAST={3:[['12/28','355'],['12/25','243'],['12/24','536']],4:[['12/28','3772'],['12/25','0477'],['12/24','2280']]};
+const SPAST={3:[['12/29','108'],['12/28','355'],['12/25','243']],4:[['12/29','0412'],['12/28','3772'],['12/25','0477']]};
 async function star(k){
   const name=k+'星彩';let list=[],live=false;
   try{
@@ -296,7 +295,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   tab=b.dataset.t;out.textContent='讀取中…';load();
 });
-const G={'大樂透':{max:49,k:6,price:50,days:[2,5],win:'07 09 13 20 32 43'},'威力彩':{max:38,k:6,price:100,days:[1,4],win:'06 16 19 23 28 36',w2:'05'},'今彩539':{max:39,k:5,price:50,days:[1,2,3,4,5,6],win:'04 10 22 24 38'}};
+const G={'大樂透':{max:49,k:6,price:50,days:[2,5],win:'06 11 14 37 47 48'},'威力彩':{max:38,k:6,price:100,days:[1,4],win:'06 16 19 23 28 36',w2:'05'},'今彩539':{max:39,k:5,price:50,days:[1,2,3,4,5,6],win:'10 11 14 16 27'}};
 G['賓果']={max:80,k:5,price:25,days:[],win:''};
 G['3星彩']={max:10,k:3,price:25,days:[],win:''};G['4星彩']={max:10,k:4,price:25,days:[],win:''};
 const $=id=>document.getElementById(id);
@@ -345,9 +344,9 @@ function grid(){starUI();if(isStar())return starGrid();hot();
   if(n*g.price>5000)$('cost').textContent+='（金額很高，請留意）';
 }
 const PAST={
-  '大樂透':[['12/25','07 09 13 20 32 43 37'],['12/22','06 10 17 28 30 33 35'],['12/18','04 08 26 40 48 49 01']],
+  '大樂透':[['12/29','06 11 14 37 47 48 04'],['12/25','07 09 13 20 32 43 37'],['12/22','06 10 17 28 30 33 35']],
   '威力彩':[['12/28','06 16 19 23 28 36 05'],['12/24','05 08 13 15 19 24 01'],['12/21','09 13 18 20 31 32 06']],
-  '今彩539':[['12/28','04 10 22 24 38'],['12/26','07 25 27 30 34'],['12/25','04 06 19 34 36']]
+  '今彩539':[['12/29','10 11 14 16 27'],['12/28','04 10 22 24 38'],['12/26','07 25 27 30 34']]
 };
 function recent(){
   const name=bg.value,live=H[name]?.list,sp=name==='今彩539'||name==='賓果'?0:1;
